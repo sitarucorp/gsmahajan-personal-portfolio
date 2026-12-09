@@ -15,6 +15,7 @@ The target repository is [`sitarucorp/gsmahajan-personal-portfolio`](https://git
 - `case-studies/cloudseer.html` covers CloudSeer security intelligence, data architecture, and operational automation.
 - `styles.css` controls the visual design and responsive layouts.
 - `analytics.js` contains the optional GA4 integration and visitor consent controls.
+- `assets/Girish-Mahajan-Resume-2025.pdf` is downloadable from the cover introduction.
 - `assets/profile.jpg` is the cover portrait. Replace it with an updated image using the same filename.
 
 ## Editing

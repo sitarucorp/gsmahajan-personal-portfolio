@@ -1,0 +1,71 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site and configure analytics
+        env:
+          ANALYTICS_MEASUREMENT_ID: ${{ secrets.ANALYTICS_MEASUREMENT_ID }}
+        run: |
+          mkdir -p _site
+          cp index.html experience.html projects.html styles.css analytics.js _site/
+          cp -R assets case-studies _site/
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          measurement_id = os.environ.get("ANALYTICS_MEASUREMENT_ID", "").strip()
+          if not re.fullmatch(r"G-[A-Z0-9]+", measurement_id, re.IGNORECASE):
+              raise SystemExit("Set the GitHub Pages environment secret ANALYTICS_MEASUREMENT_ID to a valid GA4 Measurement ID (G-...)")
+
+          script = Path("_site/analytics.js")
+          source = script.read_text(encoding="utf-8")
+          marker = '"__GA4_MEASUREMENT_ID__"'
+          if marker not in source:
+              raise SystemExit("GA4 measurement placeholder was not found in analytics.js")
+          script.write_text(source.replace(marker, '"' + measurement_id + '"', 1), encoding="utf-8")
+          PY
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4

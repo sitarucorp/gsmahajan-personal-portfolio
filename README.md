@@ -14,18 +14,25 @@ The target repository is [`sitarucorp/gsmahajan-personal-portfolio`](https://git
 - `case-studies/apm-load-generator.html` describes the APM workload-generation contribution and its scope.
 - `case-studies/cloudseer.html` covers CloudSeer security intelligence, data architecture, and operational automation.
 - `styles.css` controls the visual design and responsive layouts.
+- `analytics.js` contains the optional GA4 integration and visitor consent controls.
 - `assets/profile.jpg` is the cover portrait. Replace it with an updated image using the same filename.
 
 ## Editing
 
 Edit the visible copy directly in the relevant HTML file. Update layout and colors in `styles.css`. Preview `index.html` locally, then commit and push your changes. Relative links allow the pages to work from a repository subpath or a custom domain.
 
+## Visitor analytics
+
+The site includes optional Google Analytics 4 support. The GitHub Actions workflow reads the Measurement ID (`G-...`) from the `ANALYTICS_MEASUREMENT_ID` secret in the `github-pages` environment and inserts it into the published site. In GitHub, open **Settings → Environments → github-pages → Add environment secret** to configure it. The source repository contains only a placeholder. The ID must be present for the workflow to publish successfully.
+
+The published tag does not load until a visitor accepts analytics; visitors can reject or reopen **Tracking preferences** at any time. GA4 can report daily visits, pages, referral sources, devices, and approximate geography such as country, region, or city. Location estimates may be imprecise and do not identify visitors by name. The Measurement ID will be visible in the public browser code because GA4 requires it there; the GitHub secret keeps it out of committed source files.
+
 ## Publishing with GitHub Pages
 
 1. Push this folder to the `sitarucorp/gsmahajan-personal-portfolio` repository.
-2. In GitHub, open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select the default branch and `/ (root)`, then save.
-4. GitHub Pages will publish the site at the repository's Pages URL.
+2. In GitHub, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+3. Add the GA4 ID as the `ANALYTICS_MEASUREMENT_ID` environment secret under the `github-pages` environment.
+4. Push to `main` or run **Deploy portfolio to GitHub Pages** from the Actions tab. The workflow publishes the site at the repository's Pages URL.
 
 ## Content notes
 

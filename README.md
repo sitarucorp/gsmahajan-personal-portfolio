@@ -1,5 +1,10 @@
 # Girish Mahajan — Interview Portfolio
 
+
+[![Deploy portfolio to GitHub Pages](https://github.com/sitarucorp/gsmahajan-personal-portfolio/actions/workflows/pages.yml/badge.svg)](https://github.com/sitarucorp/gsmahajan-personal-portfolio/actions/workflows/pages.yml)
+
+
+
 This repository contains a concise, public portfolio created to support interview conversations. It gives recruiters, hiring teams, and technical interviewers a clear view of Girish's 14+ years in software engineering, his hands-on technical leadership, and selected examples of delivery across Java, cloud platforms, and observability.
 
 The portfolio is designed to make it easy to assess both engineering depth and customer value: how complex requirements became dependable systems, what Girish personally delivered, and how the work supported broader product goals. It also shows his current direction toward AI engineering and agentic systems without presenting that learning focus as a long production-AI track record.

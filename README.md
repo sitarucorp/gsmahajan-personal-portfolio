@@ -18,6 +18,7 @@ The target repository is [`sitarucorp/gsmahajan-personal-portfolio`](https://git
 - `projects.html` presents project synopses, flagship repository, and GitHub profile links.
 - `case-studies/apm-load-generator.html` describes the APM workload-generation contribution and its scope.
 - `case-studies/cloudseer.html` covers CloudSeer security intelligence, data architecture, and operational automation.
+- `case-studies/telecom-product-engineering.html` covers SIM Toolkit PhoneBackup, Opera Mini LearnEnglish, and telecom messaging and telephony explorations.
 - `styles.css` controls the visual design and responsive layouts.
 - `analytics.js` contains the optional GA4 integration and visitor consent controls.
 - `assets/Girish-Mahajan-Resume-2025.pdf` is downloadable from the cover introduction.

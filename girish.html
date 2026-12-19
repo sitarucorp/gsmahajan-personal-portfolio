@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -35,7 +38,7 @@
       <div class="cover-foot"><span>PERSONAL PORTFOLIO</span><span>JAVA → CLOUD → AI</span></div>
     </section>
   </main>
-  <footer class="cover-footer"><div class="wrap"><span>© <span id="year"></span> GIRISH MAHAJAN</span><span>BUILT WITH CURIOSITY <b>✳</b></span></div></footer>
+  <footer class="cover-footer"><div class="wrap"><span>© <span id="year"></span> GIRISH MAHAJAN</span><span>BUILT WITH CURIOSITY <b>✳</b></span><span class="build-time">BUILD · {{ site.time | date: "%s" | plus: 19800 | date: "%Y-%m-%d %H:%M:%S" }} IST</span></div></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

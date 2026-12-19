@@ -71,7 +71,14 @@
   preferences.type = "button";
   preferences.textContent = "Tracking preferences";
   preferences.addEventListener("click", showPrompt);
-  document.body.appendChild(preferences);
+  const footer = document.querySelector(".cover-footer .wrap, .footer-bottom");
+  const buildTime = footer?.querySelector(".build-time");
+  if (buildTime) footer.insertBefore(preferences, buildTime);
+  else if (footer) footer.appendChild(preferences);
+  else {
+    preferences.classList.add("analytics-preferences-floating");
+    document.body.appendChild(preferences);
+  }
 
   const consent = readConsent();
   if (consent === "accepted") loadAnalytics();

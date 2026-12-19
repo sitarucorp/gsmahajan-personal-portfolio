@@ -52,9 +52,14 @@ jobs:
           script.write_text(source.replace(marker, '"' + measurement_id + '"', 1), encoding="utf-8")
 
           timestamp = os.environ["BUILD_TIMESTAMP_IST"]
+          timestamp_marker = "{{BUILD_TIMESTAMP_IST}}"
+          homepage = Path("_site/index.html")
+          if timestamp_marker not in homepage.read_text(encoding="utf-8"):
+              raise SystemExit("Homepage build timestamp placeholder was not found")
           title_pattern = re.compile(r"(<title\b[^>]*>.*?)(</title\s*>)", re.IGNORECASE | re.DOTALL)
           for page in Path("_site").rglob("*.html"):
               page_source = page.read_text(encoding="utf-8")
+              page_source = page_source.replace(timestamp_marker, timestamp)
               page_source, count = title_pattern.subn(
                   lambda match: match.group(1).rstrip() + " · " + timestamp + match.group(2),
                   page_source,

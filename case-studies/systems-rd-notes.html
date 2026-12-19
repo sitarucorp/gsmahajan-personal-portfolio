@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Early systems R&D explorations by Girish Mahajan, with original problem framing separated from collaborative architecture development.">
+  <title>Systems R&amp;D Notes — Girish Mahajan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../analytics.js"></script>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="../girish.html"><span class="mark">G</span><span>ENGINEERING<br><small>WITH A LONGER VIEW</small></span></a>
+    <a class="top-cta" href="../projects.html#systems-rd">← Selected work</a>
+  </header>
+  <main>
+    <section class="case-hero wrap">
+      <div class="section-kicker">PERSONAL R&amp;D · SYSTEMS THINKING · CONCEPT NOTES</div>
+      <h1>Ideas, traced<br><em>to their engineering roots.</em></h1>
+      <p class="case-lede">A working record of early design questions across connected systems, private data, and intermittent communications. These notes distinguish my initial problem framing from architecture refined in conversation.</p>
+      <div class="case-metrics">
+        <d:/iv><strong>Exploratory</strong><span>MATURITY</span></div>
+        <div><strong>3 notes</strong><span>CONCEPTS</span></div>
+        <div><strong>Human-centered</strong><span>DESIGN LENS</span></div>
+        <div><strong>No builds claimed</strong><span>STATUS</span></div>
+      </div>
+    </section>
+    <section class="case-body wrap">
+      <aside class="case-aside">
+        <span class="section-kicker">AT A GLANCE</span>
+        <p>INTENT<br><b>Show systems reasoning and early-stage product curiosity</b></p>
+        <p>STATUS<br><b>Personal concepts; not delivered products or validated prototypes</b></p>
+        <p>COLLABORATION<br><b>Problem framing by me; explanatory structure developed with AI assistance</b></p>
+        <p>BOUNDARY<br><b>Technical feasibility, safety, privacy, and user value remain to be researched</b></p>
+      </aside>
+      <div class="case-content systems-rd-content">
+        <section id="agentic-systems">
+          <span class="section-kicker">01 — EDGE + EVENT SYSTEMS</span>
+          <h2>Agentic systems<br><em>for connected spaces.</em></h2>
+          <p><strong>The starting question:</strong> how might data from small embedded boards and sensors become useful context for software agents across a home or wider environment?</p>
+          <p>My initial framing connected ESP32/Arduino-class devices and Raspberry Pi gateways to Kafka topics. I extended the sensor picture beyond one appliance: physical conditions, connected devices, and environmental signals could all contribute observations to a shared system.</p>
+          <div class="case-callout"><b>My contribution — problem framing</b><br>I connected constrained edge devices, a central event stream, and agentic reasoning as one architecture question; I also pushed the scope toward context across devices and changing environments rather than a collection of isolated automations.</div>
+          <p><strong>Architecture developed in discussion:</strong> separate data capture, edge validation and buffering, event processing, contextual state, bounded agents, and policy-checked actions. Keep essential local safety behavior deterministic and make agents request actions through explicit controls.</p>
+          <div class="case-callout"><b>Collaborative architecture sketch</b><br>The diagram captures the layered system we reasoned through together. It is a conceptual wireframe, not a deployed design.</div>
+	  <pre class="systems-rd-diagram" aria-label="AgenticOS architecture wireframe">┌───────────────────────────────────────────────────────────────────────────┐
+│                          AGENTICOS / WORLD MODEL                          │
+│                                                                           │
+│  Reasoning Agents                                                         │
+│  ┌───────────────┐ ┌────────────────┐ ┌────────────────┐ ┌──────────────┐ │
+│  │ Home Guardian │ │ Health Guardian│ │ Environment    │ │ Drone/Vision │ │
+│  │ Agent         │ │ Agent          │ │ Risk Agent     │ │ Agent        │ │
+│  └───────┬───────┘ └───────┬────────┘ └───────┬────────┘ └──────┬───────┘ │
+│          └──────────────────┼──────────────────┼─────────────────┘        │
+│                             ▼                                             │
+│               Context Graph / Digital Twin / Memory                       │
+│         people • rooms • devices • weather • geography • history          │
+│                             ▲                                             │
+├─────────────────────────────┼─────────────────────────────────────────────┤
+│                       EVENT / DATA FABRIC                                 │
+│                                                                           │
+│  Kafka                                                                    │
+│  telemetry.raw.*      observations.*      alerts.*       commands.safe.*  │
+│  device.health.*      vision.events.*     derived.*      audit.*          │
+│                                                                           │
+│  Schema Registry • Kafka Streams/Flink • DLQ • Replay • Event Time        │
+├─────────────────────────────┼─────────────────────────────────────────────┤
+│                    AGENT + APPLICATION SERVICES                           │
+│                                                                           │
+│  Spring AI backend • bounded sensor agents • policy / approval service    │
+│  context retrieval • event interpretation • action proposals              │
+├─────────────────────────────┼─────────────────────────────────────────────┤
+│                           EDGE INTELLIGENCE                               │
+│                                                                           │
+│  ESP32 / Arduino / Raspberry Pi / Wearables / Cameras / Drones            │
+│       │             │             │            │                          │
+│       └── MQTT / BLE / Zigbee / LoRaWAN / Wi-Fi / Serial / CAN ─────────┐ │
+│                                                                          ▼│
+│                      Edge Gateway / Pi                                    │
+│             validation • buffering • signing • filtering                  │
+│             local inference • sensor fusion • Kafka bridge                │
+├───────────────────────────────────────────────────────────────────────────┤
+│                              PHYSICAL WORLD                               │
+│ GPS • altitude • temp • humidity • gas/odor • pressure • vibration        │
+│ air quality • wind • rain • water level • seismic • wearables             │
+│ CCTV • drone imagery • microphones • other environmental sensors          │
+└───────────────────────────────────────────────────────────────────────────┘</pre>
+          <p><strong>Robotics extension to explore:</strong> sensor agents and a Spring AI service could provide context and high-level action proposals for a two-wheel robotic bicycle concept. Motion would remain behind deterministic control, bounded permissions, and a human stop/override; no autonomous navigation capability is claimed or designed here.</p>
+          <p><strong>Engineering questions to resolve:</strong> what belongs on the microcontroller versus the gateway; how to model event schemas and time; how to handle offline operation and replay; what data should remain local; and where human approval is required.</p>
+          <div class="case-callout"><b>Status and boundary</b><br>This is an architecture exploration, not an implemented smart-home system. No personal, household, or health data is part of this portfolio note, and no autonomous control or safety outcome is claimed.</div>
+          <div class="tags"><span>ESP32 · Arduino</span><span>Raspberry Pi</span><span>Kafka</span><span>Edge systems</span><span>Agentic architecture</span></div>
+        </section>
+
+        <section id="takeouttidy">
+          <span class="section-kicker">02 — LOCAL-FIRST DATA</span>
+          <h2>TakeoutTidy<br><em>a personal data archive.</em></h2>
+          <p><strong>The starting question:</strong> how can people inspect, organize, and preserve their own exported digital history without depending on the original online feeds or recommendation surfaces?</p>
+          <p>The concept centers on user-owned exports, including Google Takeout archives: make the material easier to search and organize, then keep it usable as an offline personal archive. The intent is to put the person in control of access, retention, and deletion.</p>
+          <div class="case-callout"><b>My contribution — product framing</b><br>I focused the idea on offline access and user control: take an untidy export, make it understandable and navigable, and preserve it outside the live services that generated it.</div>
+          <p><strong>Architecture developed in discussion:</strong> staged local import, format-aware extraction, a searchable catalog, optional timeline or collection views, and explicit archive and deletion controls. A safe design would minimize uploads, make processing status visible, and keep derived indexes removable.</p>
+          <p><strong>Engineering questions to resolve:</strong> how to handle changing export formats, duplicate media, large archives, metadata quality, encrypted local storage, and reproducible imports without silently altering originals.</p>
+          <div class="case-callout"><b>Status and boundary</b><br>This is an early product idea. There is no completed application, integration, or claim of affiliation with Google.</div>
+          <div class="tags"><span>Offline-first</span><span>Data organization</span><span>Privacy by design</span><span>Personal archives</span></div>
+        </section>
+
+        <section id="surface-relay">
+          <span class="section-kicker">03 — DISCONNECTED COMMUNICATIONS</span>
+          <h2>Surface relay<br><em>a store-and-forward thought experiment.</em></h2>
+          <p><strong>The starting question:</strong> could a submerged platform receive ordinary radio communication without bringing the platform itself to the surface?</p>
+          <p>I explored a surface buoy or small floating relay with an antenna, onboard memory, and a link back to the submerged system. A later refinement was to buffer received messages and synchronize during a short connection window.</p>
+          <div class="case-callout"><b>My contribution — systems intuition</b><br>I reframed the constraint as a connectivity problem: let a separate relay reach the radio medium, hold information while links are unavailable, and synchronize when a suitable link returns.</div>
+          <p><strong>Architecture developed in discussion:</strong> a relay node, message buffer, intermittent synchronization, and a distinct communication path between surface and submerged components. The pattern resembles store-carry-forward networking; existing submarine communication approaches mean this note makes no novelty claim.</p>
+          <p><strong>Engineering questions to resolve:</strong> link budgets and interfaces, power and recovery, message integrity, environmental reliability, and whether the relay compromises the system’s operational constraints. These require domain research and are not validated here.</p>
+          <div class="case-callout"><b>Status and boundary</b><br>This is a conceptual systems exercise prompted by a film-inspired question, not a submarine communications design or operational proposal.</div>
+          <div class="tags"><span>Intermittent connectivity</span><span>Store-and-forward</span><span>Edge buffering</span><span>Systems thinking</span></div>
+        </section>
+
+        <section>
+          <span class="section-kicker">04 — COMMON THREAD</span>
+          <h2>Design for real constraints.<br><em>Keep people in control.</em></h2>
+          <p>Across these sketches, I tend to start with a boundary: limited connectivity, data scattered across services, or physical constraints between a device and its network. Then I look for a system boundary that makes the problem easier to reason about.</p>
+          <ul>
+            <li>Keep local functions useful when cloud connectivity is absent.</li>
+            <li>Preserve provenance and make data handling visible.</li>
+            <li>Use event-driven boundaries to connect independently evolving components.</li>
+            <li>Give automated systems clear authority limits and an understandable human override.</li>
+          </ul>
+          <div class="case-callout"><b>How to read these notes</b><br>The problem framing and first architectural prompts are mine. The written structure, terminology, and some design elaboration were refined with AI assistance. I would validate each idea with domain experts, users, and evidence before presenting it as an engineering solution.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-top"><a class="wordmark" href="../girish.html"><span class="mark">G</span><span>ENGINEERING<br><small>WITH A LONGER VIEW</small></span></a><span class="footer-line"></span><a class="back-top" href="../projects.html#systems-rd">BACK TO R&amp;D NOTES ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> · GIRISH MAHAJAN</span><span>PERSONAL R&amp;D CONCEPT NOTES</span></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>
